@@ -3,6 +3,17 @@
   "extends": [
     "config:recommended"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)Dockerfile$/"
+      ],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>[^\\s]+)\\s+depName=(?<depName>[^\\s]+)(?:\\s+versioning=(?<versioning>[^\\s]+))?\\s+ARG\\s+[A-Za-z0-9_]+=(?<currentValue>[^\\s#]+)"
+      ]
+    }
+  ],
   "packageRules": [
     {
       "description": "Group all caddy-docker-cloudflare updates together",
